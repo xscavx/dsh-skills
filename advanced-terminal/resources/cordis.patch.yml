@@ -1,0 +1,3 @@
+- insert:
+    - id: terminal-play
+      name: '@local/terminal-play'
