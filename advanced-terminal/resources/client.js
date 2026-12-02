@@ -50,26 +50,33 @@ window.__ModuleLoader__.load({
             setTimeout(() => setStatus(''), 1500);
           };
           if (!isCmd) return children;
-          return h('div', { style: { position: 'relative' } },
+
+          // Normal flow, no absolute positioning: the run bar sits under the block
+          // and never depends on the owner's header (copy/wrap) geometry.
+          return h('div', { style: { display: 'flex', flexDirection: 'column' } },
             children,
-            h('button', {
-              type: 'button',
-              onClick: run,
-              title: 'Выполнить в терминале правой панели',
-              style: {
-                position: 'absolute', top: 10, right: 74, zIndex: 10,
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                width: 24, height: 24, padding: 0, border: 0, margin: 0,
-                borderRadius: 'var(--dsw-radius-sm, 4px)',
-                color: 'var(--dsw-alias-label-secondary, inherit)',
-                background: 'transparent', cursor: 'pointer',
-                fontSize: 11, lineHeight: 1, fontFamily: 'inherit',
+            h('div', { style: { display: 'flex', justifyContent: 'flex-end', paddingTop: 2 } },
+              h('button', {
+                type: 'button',
+                onClick: run,
+                title: 'Выполнить в терминале правой панели',
+                style: {
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  height: 20, padding: '0 6px', border: 0, margin: 0,
+                  borderRadius: 'var(--dsw-radius-sm, 4px)',
+                  color: 'var(--dsw-alias-label-secondary)',
+                  background: 'transparent', cursor: 'pointer',
+                  fontSize: 11, lineHeight: 1, fontFamily: 'inherit',
+                },
               },
-            }, status !== '' ? status : h('svg', {
-              viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
-              strokeWidth: 1.33, strokeLinejoin: 'round', strokeLinecap: 'round', 'aria-hidden': true,
-              style: { width: 16, height: 16, display: 'block' },
-            }, h('path', { d: 'M5.5 5.5L5.5 10.5Q5.5 12.5 7.21 11.47L11.29 9.03Q13 8 11.29 6.97L7.21 4.53Q5.5 3.5 5.5 5.5Z' }))),
+                h('svg', {
+                  viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+                  strokeWidth: 1.33, strokeLinejoin: 'round', strokeLinecap: 'round',
+                  'aria-hidden': true, style: { width: 12, height: 12, display: 'block' },
+                }, h('path', { d: 'M5.5 5.5L5.5 10.5Q5.5 12.5 7.21 11.47L11.29 9.03Q13 8 11.29 6.97L7.21 4.53Q5.5 3.5 5.5 5.5Z' })),
+                h('span', null, status !== '' ? status : 'Запустить'),
+              ),
+            ),
           );
         }
 
